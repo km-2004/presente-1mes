@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Eu te amo S2</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('imgs/tulipa.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+
+    .box {
+      background: rgba(0,0,0,0.5);
+      border: 2px solid #00f0ff;
+      border-radius: 12px;
+      box-shadow: 0 0 12px #00f0ff;
+      padding: 15px;
+      margin: 20px auto;
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: auto;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .carousel img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: none;
+      border-radius: 10px;
+    }
+
+    .carousel img.active {
+      display: block;
+    }
+
+    .texto {
+      font-size: 1.2em;
+    }
+
+    .contadores {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .contador {
+      border: 1px solid #00f0ff;
+      border-radius: 8px;
+      padding: 10px;
+      background: rgba(0,0,30,0.6);
+      box-shadow: 0 0 8px #00f0ff;
+      width: 80%;
+      max-width: 400px;
+    }
+
+    .contador h3 {
+      margin: 0;
+      font-size: 1em;
+      color: #aeefff;
+    }
+
+    .contador span {
+      font-size: 1.2em;
+      font-weight: bold;
+      display: block;
+      margin-top: 5px;
+    }
+
+    @media (max-width: 600px) {
+      .texto {
+        font-size: 1em;
+      }
+      .contador span {
+        font-size: 1em;
+      }
+    }
+
+    .music-button {
+      background: #00f0ff;
+      color: black;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+      box-shadow: 0 0 8px #00f0ff;
+      transition: transform 0.2s;
+    }
+
+    .music-button:hover {
+      transform: scale(1.05);
+      background: #00c0cc;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="carousel">
+      <img src="imgs/WhatsApp Image 2026-04-25 at 14.53.46.jpeg" class="active" alt="Foto 1">
+      <img src="imgs/WhatsApp Image 2026-04-25 at 14.53.45 (1).jpeg" alt="Foto 2">
+      <img src="imgs/WhatsApp Image 2026-04-25 at 14.53.45 (2).jpeg" alt="Foto 3">
+      <img src="imgs/WhatsApp Image 2026-04-25 at 14.53.45 (3).jpeg" alt="Foto 4">
+      <img src="imgs/WhatsApp Image 2026-04-25 at 14.53.45 (4).jpeg" alt="Foto 5">
+      <img src="imgs/5B9AB3D1-0520-4E0B-AA7B-BDFBE8547314.jpg" alt="Foto 6">
+    </div>
+  </div>
+
+  
+
+
+  <div class="box texto">
+    <p> Você chegou na minha vida de uma forma tão sutil, mas fez um estrondo gigantesco e a transformou completamente...
+       Desde que nos conhecemos, eu, aos poucos, fui me perdendo nessa sua maneira tão incrível e bela de ser; em cada bom dia, em cada piada,
+       em cada expressão de carinho, em cada gesto, em cada jogatina, em cada conversa... e acabei apaixonando-me por você antes do olhar, antes do toque,
+       antes do beijo... apaixonei-me por você da maneira que eu acredito ser a mais pura de todas, simplesmente pelo seu coração, pelo seu jeito, por como
+       você faz eu viver uma ode à vida por ter te conhecido e estar ao seu lado. 
+        Peço desculpas a todos os escritores e roteiristas deste mundo, mas a nossa história de amor é a mais bela que já existiu, uma que tinha de tudo 
+      para não se concretizar, mas estamos fazendo acontecer e mostrando que o nosso amor é maior do que tudo! Eu sou o homem mais sortudo, abençoado e feliz
+      do mundo todo por ser o único a poder desfrutar de um amor ao seu lado. Você me mostrou o que é o amor romântico, mostrou-me o que é ser um namorado e
+      mostrar-me-á o que é ser um marido e um pai, porque a única vida que eu quero é uma ao seu lado; você não faz a menor ideia de como você torna os meus 
+      dias vívidos, intensos e alegres... simplesmente o fato de eu acordar e lembrar que estamos juntos já me mostra como a vida é bonita.
+        Estamos aos poucos evoluindo cada vez mais e mais para o nosso sonho de morarmos juntos, nos casarmos e termos uma linda família, meu amorzinho! 
+      E será incrível quando você reler isso aqui novamente e tudo isso já ter se concretizado! 
+
+      Eu te amo mais que tudo neste mundo, mômô! Mais que qualquer distância, obstáculo, dificuldade, situação, fase... eu sempre estarei ao seu lado,
+      porque você é o amor da minha vida e o meu bem mais precioso!! ❤️‍🔥
+    </p>
+  </div>
+
+  <div class="box contadores">
+    <div class="contador">
+      <h3>Quando nos aproximamos</h3>
+      <span id="conhecemos"></span>
+    </div>
+    <div class="contador">
+      <h3>Primeiro encontro</h3>
+      <span id="encontro"></span>
+    </div>
+    <div class="contador">
+      <h3>Namorando há</h3>
+      <span id="namoro"></span>
+    </div>
+  </div>
+
+
+  <script>
+    const imagens = document.querySelectorAll('.carousel img');
+    let index = 0;
+
+    setInterval(() => {
+      imagens[index].classList.remove('active');
+      index = (index + 1) % imagens.length;
+      imagens[index].classList.add('active');
+    }, 3000);
+
+    function calcularTempo(data) {
+      const agora = new Date();
+      let diff = agora - data;
+
+      const segundos = Math.floor(diff / 1000);
+      const minutos = Math.floor(segundos / 60);
+      const horas = Math.floor(minutos / 60);
+      const dias = Math.floor(horas / 24);
+
+      let anos = Math.floor(dias / 365);
+      let meses = Math.floor((dias % 365) / 30);
+
+      if (meses >= 12) {
+        anos += Math.floor(meses / 12);
+        meses = meses % 12;
+      }
+
+      let diasRestantes = dias % 30;
+      let horasRestantes = horas % 24;
+      let minutosRestantes = minutos % 60;
+      let segundosRestantes = segundos % 60;
+
+      let resultado = "";
+
+      if (anos > 0) resultado += anos + (anos === 1 ? " ano " : " anos ");
+      if (meses > 0) resultado += meses + (meses === 1 ? " mês " : " meses ");
+      if (diasRestantes > 0) resultado += diasRestantes + (diasRestantes === 1 ? " dia " : " dias ");
+      if (horasRestantes > 0) resultado += horasRestantes + (horasRestantes === 1 ? " hora " : " horas ");
+      if (minutosRestantes > 0) resultado += minutosRestantes + (minutosRestantes === 1 ? " minuto " : " minutos ");
+      if (segundosRestantes > 0) resultado += segundosRestantes + (segundosRestantes === 1 ? " segundo" : " segundos");
+
+      return resultado.trim();
+    }
+
+    const conhecemos = new Date("2024-05-19T05:49:00");
+    const primeiroEncontro = new Date("2025-02-14T19:00:00");
+    const namoro = new Date("2026-04-18T15:30:00");
+
+    function atualizarContadores() {
+      document.getElementById("conhecemos").textContent = calcularTempo(conhecemos);
+      document.getElementById("encontro").textContent = calcularTempo(primeiroEncontro);
+      document.getElementById("namoro").textContent = calcularTempo(namoro);
+    }
+
+    setInterval(atualizarContadores, 1000);
+    atualizarContadores();
+  </script>
+</body>
+</html>
